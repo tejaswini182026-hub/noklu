@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon: #5A1020;
+  --color-marigold: #F2B31B;
+  --color-cream: #FFF6F4;
+  --color-dark-text: #2A0A12;
+  --color-milestone-pink: #B0154F;
+  --font-display: "Khand", sans-serif;
+  --font-body: "Hind", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #5A1020;
+    color: #FFF6F4;
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+}
+
+.hero-stage {
+  container-type: inline-size;
+  background-color: #5A1020;
+  background-image: url("/assets/aistudio/lotus-bg_f0c981ba.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+/* Adjusted below the 72 px sticky progress header so header + hero + bottom panel = 844 px at 390 px wide */
+.stage-height {
+  height: calc(530 * 100cqw / 390);
+}
+
+.pos-truck-car {
+  top: calc(4 * 100cqw / 390);
+  right: 0;
+  width: calc(170 * 100cqw / 390);
+}
+
+.pos-hero-heading {
+  top: calc(82 * 100cqw / 390);
+  font-size: calc(56 * 100cqw / 390);
+  line-height: 1;
+}
+
+.pos-hand-pouch {
+  left: calc(-25 * 100cqw / 390);
+  top: calc(154 * 100cqw / 390);
+  width: calc(274 * 100cqw / 390);
+}
+
+.pos-gulaabo {
+  left: calc(235 * 100cqw / 390);
+  bottom: calc(192 * 100cqw / 390);
+  width: calc(136 * 100cqw / 390);
+}
+
+.pos-teacup-left {
+  left: calc(-30 * 100cqw / 390);
+  top: calc(190 * 100cqw / 390);
+  width: calc(64 * 100cqw / 390);
+}
+
+.pos-teacup-right {
+  right: calc(-30 * 100cqw / 390);
+  top: calc(365 * 100cqw / 390);
+  width: calc(64 * 100cqw / 390);
+}
+
+.pos-gulaabo-cloud {
+  left: calc(-18 * 100cqw / 390);
+  top: calc(100% + (4 * 100cqw / 390));
+  width: calc(160 * 100cqw / 390);
+  height: calc(100 * 100cqw / 390);
+}
+
+.gulaabo-cloud-copy {
+  top: calc(28 * 100cqw / 390);
+  bottom: calc(12 * 100cqw / 390);
+}
+
+.gulaabo-cloud-hi {
+  font-size: calc(13 * 100cqw / 390);
+  line-height: 1.05;
+}
+
+.gulaabo-cloud-name {
+  font-size: calc(28 * 100cqw / 390);
+  line-height: 0.95;
+}
+
+/* First-load Gulaabo entrance: 1s ease-out with one small bounce */
+@keyframes gulaaboDriveIn {
+  0% {
+    transform: translate3d(130%, 0, 0);
+  }
+  72% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  86% {
+    transform: translate3d(2px, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-gulaabo-enter {
+  animation: gulaaboDriveIn 1s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+/* Speech cloud pop (0.5s, delayed 0.2s after Gulaabo stops on initial load) */
+@keyframes gulaaboCloudPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-cloud-pop-initial {
+  transform-origin: 51% 4%;
+  animation: gulaaboCloudPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s 1 both;
+}
+
+.animate-cloud-pop-replay {
+  transform-origin: 51% 4%;
+  animation: gulaaboCloudPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0s 1 both;
+}
+
+/* Gentle continuous 3px vertical float */
+@keyframes gulaaboCloudFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+.animate-cloud-float-initial {
+  animation: gulaaboCloudFloat 2.8s ease-in-out 1.7s infinite;
+}
+
+.animate-cloud-float-replay {
+  animation: gulaaboCloudFloat 2.8s ease-in-out 0.5s infinite;
+}
+
+/* Smooth segment-by-segment bar fill */
+.progress-fill-bar {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Single marigold petal burst (< 2s) when crossing a milestone */
+@keyframes marigoldPetalBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(var(--petal-dx), var(--petal-dy), 0)
+      rotate(var(--petal-rot)) scale(var(--petal-scale));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(var(--petal-dx) * 1.18),
+        calc(var(--petal-dy) + 36px),
+        0
+      )
+      rotate(calc(var(--petal-rot) + 60deg)) scale(0.6);
+  }
+}
+
+.marigold-petal {
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  width: 8px;
+  height: 11px;
+  border-radius: 50% 50% 50% 0;
+  background-color: #F2B31B;
+  opacity: 0;
+  animation: marigoldPetalBurst 1.45s cubic-bezier(0.16, 1, 0.3, 1) 1 forwards;
+  will-change: transform, opacity;
+}
+
+/* Product cards section repeating maroon lotus background */
+.products-section-bg {
+  background-color: #5A1020;
+  background-image: url("/assets/aistudio/lotus-bg_f0c981ba.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+.product-card-perspective {
+  perspective: 1100px;
+}
+
+.product-card-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.product-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.product-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.product-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Dare the crew section repeating maroon lotus background */
+.dare-section-bg {
+  background-color: #5A1020;
+  background-image: url("/assets/aistudio/lotus-bg_f0c981ba.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+/* Meet the crew section repeating maroon lotus background */
+.crew-section-bg {
+  background-color: #5A1020;
+  background-image: url("/assets/aistudio/lotus-bg_f0c981ba.png");
+  background-size: 430px auto;
+  background-repeat: repeat;
+  background-position: top center;
+}
+
+.crew-card {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) {
+  .crew-card:hover {
+    transform: translate3d(0, -4px, 0) rotate(0deg);
+  }
+}
+
+/* Route map section repeating maroon lotus background */
+.route-section-bg {
+  background-color: #5A1020;
+  background-image: url("/assets/aistudio/lotus-bg_f0c981ba.png");
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: top center;
+}
+
+@keyframes routeBirdsDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(6px, -2px, 0);
+  }
+}
+
+@keyframes routeKiteSway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes routeWavesDrift {
+  0%,
+  100% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, 0, 0);
+  }
+}
+
+@keyframes routeNextPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes routeCardFlip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.route-birds-drift {
+  animation: routeBirdsDrift 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.route-kite-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: routeKiteSway 4.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.route-waves-drift {
+  animation: routeWavesDrift 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.route-next-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: routeNextPulse 2.4s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.route-card-perspective {
+  perspective: 800px;
+}
+
+.animate-route-card-flip {
+  transform-origin: center;
+  animation: routeCardFlip 0.52s cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gulaabo-enter,
+  .animate-cloud-pop-initial,
+  .animate-cloud-pop-replay,
+  .animate-cloud-float-initial,
+  .animate-cloud-float-replay,
+  .route-birds-drift,
+  .route-kite-sway,
+  .route-waves-drift,
+  .route-next-pulse,
+  .animate-route-card-flip {
+    animation: none;
+  }
+
+  .progress-fill-bar,
+  .product-card-inner,
+  .crew-card {
+    transition: none;
+  }
+
+  .marigold-petal {
+    animation: none;
+    display: none;
+  }
+}

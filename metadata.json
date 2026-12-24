@@ -1,0 +1,6 @@
+{
+  "name": "NoKlu Bharat Yatra",
+  "description": "One pink auto, Kashmir to Kanyakumari. Pre-order NoKlu jelly, follow Gulaabo and push the trip forward.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
